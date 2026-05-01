@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0f1117;--ink2:#3d3f4a;--ink3:#6b6f80;
+  --bg:#f7f6f2;--surface:#ffffff;--surface2:#f0efe9;
+  --accent:#1a3cff;--accent2:#00c896;--accent3:#ff6b35;
+  --border:rgba(0,0,0,0.08);
+  --font:'DM Sans',sans-serif;--font2:'DM Serif Display',serif;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.logo-mark svg{width:18px;height:18px;fill:white}
+.logo-name{font-size:15px;font-weight:600;letter-spacing:-0.3px}
+.logo-tag{font-size:11px;color:var(--ink3);background:var(--surface2);padding:2px 8px;border-radius:20px;border:1px solid var(--border)}
+.nav-tabs{display:flex;gap:4px}
+.tab-btn{padding:7px 16px;border-radius:8px;border:none;background:transparent;font-family:var(--font);font-size:13px;font-weight:500;color:var(--ink3);cursor:pointer;transition:all .15s}
+.tab-btn:hover{background:var(--surface2);color:var(--ink)}
+.tab-btn.active{background:var(--ink);color:white}
+.nav-badge{font-size:11px;background:#e8f5e9;color:#2e7d32;padding:4px 12px;border-radius:20px;font-weight:500}
+
+.hero{padding:56px 40px 40px;max-width:900px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--accent);background:#eef1ff;padding:5px 12px;border-radius:20px;margin-bottom:20px}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-family:var(--font2);font-size:42px;font-weight:400;line-height:1.15;letter-spacing:-0.5px;margin-bottom:14px;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p{font-size:16px;color:var(--ink2);line-height:1.65;max-width:580px;margin-bottom:28px}
+.hero-meta{display:flex;gap:24px;flex-wrap:wrap}
+.meta-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink3)}
+.meta-dot{width:8px;height:8px;border-radius:50%}
+
+.section{padding:0 40px 40px;display:none}
+.section.active{display:block}
+
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px}
+.stat-card.blue::before{background:var(--accent)}
+.stat-card.green::before{background:var(--accent2)}
+.stat-card.orange::before{background:var(--accent3)}
+.stat-card.gray::before{background:#8b8fa8}
+.stat-label{font-size:11px;font-weight:500;color:var(--ink3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.stat-value{font-size:26px;font-weight:600;letter-spacing:-0.5px;margin-bottom:4px}
+.stat-sub{font-size:12px;color:var(--accent2);font-weight:500}
+.stat-sub.neg{color:#e53935}
+
+.dash-row{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px}
+.panel-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.panel-title span{font-size:11px;font-weight:400;color:var(--ink3)}
+
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:120px;padding-bottom:2px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{width:100%;border-radius:6px 6px 0 0;transition:opacity .2s;cursor:pointer}
+.bar:hover{opacity:.7}
+.bar-label{font-size:10px;color:var(--ink3)}
+.bar-val{font-size:10px;font-weight:600;color:var(--ink)}
+
+.tx-table{width:100%;border-collapse:collapse}
+.tx-table th{font-size:11px;font-weight:500;color:var(--ink3);text-transform:uppercase;letter-spacing:0.4px;padding:8px 0;border-bottom:1px solid var(--border);text-align:left}
+.tx-table td{font-size:13px;padding:12px 0;border-bottom:1px solid var(--border);vertical-align:middle}
+.tx-table tr:last-child td{border:none}
+.flag{font-size:16px;margin-right:6px}
+.status-badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px}
+.s-success{background:#e8f5e9;color:#2e7d32}
+.s-pending{background:#fff8e1;color:#f57f17}
+.s-processing{background:#e8eaf6;color:#3949ab}
+
+.fx-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.fx-row:last-child{border:none}
+.fx-pair{font-size:13px;font-weight:600}
+.fx-rate{font-size:13px;font-weight:500}
+.fx-change{font-size:11px;font-weight:600}
+.up{color:var(--accent2)}.down{color:#e53935}
+
+.flow-steps{display:flex;flex-direction:column;gap:0}
+.flow-step{display:flex;gap:20px;padding:20px 0;position:relative}
+.flow-step::before{content:'';position:absolute;left:19px;top:52px;bottom:-20px;width:2px;background:var(--border)}
+.flow-step:last-child::before{display:none}
+.step-num{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;z-index:1}
+.step-body{flex:1;padding-top:8px}
+.step-title{font-size:15px;font-weight:600;margin-bottom:4px}
+.step-desc{font-size:13px;color:var(--ink3);line-height:1.55}
+.step-detail{margin-top:8px;background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--ink2)}
+
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:32px}
+.feat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.feat-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+.feat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.feat-title{font-size:14px;font-weight:600;margin-bottom:6px}
+.feat-desc{font-size:12px;color:var(--ink3);line-height:1.55}
+.feat-tag{margin-top:10px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;display:inline-block}
+
+.comp-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-bottom:24px}
+.comp-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;position:relative}
+.comp-card.ours{border:2px solid var(--accent);background:#f7f8ff}
+.comp-name{font-size:14px;font-weight:700;margin-bottom:14px}
+.comp-badge{position:absolute;top:12px;right:12px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px}
+.ours .comp-badge{background:var(--accent);color:white}
+.comp-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px}
+.comp-row:last-child{border:none}
+.comp-key{color:var(--ink3)}
+.comp-val{font-weight:600;color:var(--ink)}
+.check{color:var(--accent2)}.cross{color:#e53935}
+
+.prd-section{margin-bottom:28px}
+.prd-heading{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--ink3);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.prd-list{display:flex;flex-direction:column;gap:8px}
+.prd-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink2);line-height:1.5}
+.prd-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px}
+.priority-matrix{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:16px;border-radius:12px;overflow:hidden}
+.pm-cell{padding:14px;font-size:12px;line-height:1.45}
+.pm-cell strong{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px}
+.pm-q1{background:#e8eaf6;color:#3949ab}.pm-q2{background:#e8f5e9;color:#2e7d32}
+.pm-q3{background:#fafafa;color:var(--ink3)}.pm-q4{background:#fff8e1;color:#f57f17}
+
+.invoice{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;max-width:500px}
+.inv-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}
+.inv-title{font-family:var(--font2);font-size:28px;color:var(--accent)}
+.inv-num{font-size:12px;color:var(--ink3);margin-top:4px}
+.inv-table{width:100%;border-collapse:collapse;margin:20px 0}
+.inv-table th{font-size:11px;color:var(--ink3);font-weight:500;text-align:left;padding:8px 0;border-bottom:1px solid var(--border)}
+.inv-table td{font-size:13px;padding:12px 0;border-bottom:1px solid var(--border)}
+.inv-table tr:last-child td{border:none}
+.inv-total{background:var(--surface2);border-radius:10px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.inv-total-label{font-size:13px;color:var(--ink3)}
+.inv-total-val{font-size:20px;font-weight:700}
+.inv-fx{font-size:11px;color:var(--accent2);margin-top:4px;text-align:right}
+.inv-btn{width:100%;padding:12px;background:var(--accent);color:white;border:none;border-radius:10px;font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;margin-top:16px;transition:opacity .15s}
+.inv-btn:hover{opacity:.85}
+
+.notifs{display:flex;flex-direction:column;gap:10px;max-width:400px}
+.notif{display:flex;align-items:flex-start;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;animation:slideIn .3s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.notif-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.notif-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.notif-body{font-size:12px;color:var(--ink3);line-height:1.45}
+.notif-time{font-size:11px;color:var(--ink3);margin-top:6px}
+
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tool-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px}
+.tool-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.tool-name{font-size:13px;font-weight:600;margin-bottom:2px}
+.tool-use{font-size:11px;color:var(--ink3)}
+
+.insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.insight{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
+.insight-num{font-family:var(--font2);font-size:36px;font-weight:400;color:var(--accent);margin-bottom:8px}
+.insight-text{font-size:13px;color:var(--ink2);line-height:1.55}
+
+footer{padding:32px 40px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink3)}
+</style>
+
+<nav>
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    <span class="logo-name">FlowPay</span>
+    <span class="logo-tag">Case Study</span>
+  </div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('dashboard')">Dashboard</button>
+    <button class="tab-btn" onclick="showTab('userflow')">User Flow</button>
+    <button class="tab-btn" onclick="showTab('prd')">PRD</button>
+    <button class="tab-btn" onclick="showTab('competitors')">Competitors</button>
+    <button class="tab-btn" onclick="showTab('invoice')">Invoice</button>
+  </div>
+  <div class="nav-badge">India → Global</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">Product Case Study — Cross-Border Payments</div>
+  <h1>Fast, transparent payments<br>for <em>Indian freelancers</em></h1>
+  <p>A product case study solving high fees, hidden FX markups, and slow settlements for SMEs and remote workers receiving international payments.</p>
+  <div class="hero-meta">
+    <div class="meta-item"><div class="meta-dot" style="background:var(--accent)"></div>PRD + User Flow</div>
+    <div class="meta-item"><div class="meta-dot" style="background:var(--accent2)"></div>Competitor Analysis</div>
+    <div class="meta-item"><div class="meta-dot" style="background:var(--accent3)"></div>Feature Prioritization</div>
+    <div class="meta-item"><div class="meta-dot" style="background:#8b8fa8"></div>Target: Freelancers & SMEs</div>
+  </div>
+</div>
+
+<!-- DASHBOARD TAB -->
+<div class="section active" id="tab-dashboard">
+  <div class="stat-grid">
+    <div class="stat-card blue">
+      <div class="stat-label">Total Received (MTD)</div>
+      <div class="stat-value">₹4,82,500</div>
+      <div class="stat-sub">↑ 18.4% vs last month</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-label">Avg. Settlement Time</div>
+      <div class="stat-value">4.2 hrs</div>
+      <div class="stat-sub">↓ 68% faster than banks</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="stat-label">FX Fees Saved</div>
+      <div class="stat-value">₹9,240</div>
+      <div class="stat-sub">vs PayPal / Wise avg.</div>
+    </div>
+    <div class="stat-card gray">
+      <div class="stat-label">Active Invoices</div>
+      <div class="stat-value">7</div>
+      <div class="stat-sub">3 pending, 4 in transit</div>
+    </div>
+  </div>
+
+  <div class="dash-row">
+    <div class="panel">
+      <div class="panel-title">Monthly Inflows (₹ Lakhs) <span>Last 6 months</span></div>
+      <div class="chart-bars">
+        <div class="bar-wrap"><div class="bar-val">2.1</div><div class="bar" style="height:50px;background:#c7d0ff"></div><div class="bar-label">Oct</div></div>
+        <div class="bar-wrap"><div class="bar-val">3.4</div><div class="bar" style="height:80px;background:#c7d0ff"></div><div class="bar-label">Nov</div></div>
+        <div class="bar-wrap"><div class="bar-val">2.8</div><div class="bar" style="height:66px;background:#c7d0ff"></div><div class="bar-label">Dec</div></div>
+        <div class="bar-wrap"><div class="bar-val">3.9</div><div class="bar" style="height:92px;background:#c7d0ff"></div><div class="bar-label">Jan</div></div>
+        <div class="bar-wrap"><div class="bar-val">4.1</div><div class="bar" style="height:97px;background:#c7d0ff"></div><div class="bar-label">Feb</div></div>
+        <div class="bar-wrap"><div class="bar-val">4.8</div><div class="bar" style="height:115px;background:var(--accent)"></div><div class="bar-label">Mar</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Live FX Rates <span>Real-time · No markup</span></div>
+      <div class="fx-row"><div class="fx-pair">USD/INR</div><div class="fx-rate">83.42</div><div class="fx-change up">+0.12%</div></div>
+      <div class="fx-row"><div class="fx-pair">EUR/INR</div><div class="fx-rate">90.18</div><div class="fx-change up">+0.08%</div></div>
+      <div class="fx-row"><div class="fx-pair">GBP/INR</div><div class="fx-rate">105.63</div><div class="fx-change down">−0.05%</div></div>
+      <div class="fx-row"><div class="fx-pair">AUD/INR</div><div class="fx-rate">54.21</div><div class="fx-change up">+0.22%</div></div>
+      <div class="fx-row"><div class="fx-pair">CAD/INR</div><div class="fx-rate">61.44</div><div class="fx-change down">−0.09%</div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Recent Transactions <span>Track every payment</span></div>
+    <table class="tx-table">
+      <thead><tr><th>Client</th><th>Amount</th><th>INR Received</th><th>FX Rate</th><th>Time</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><span class="flag">🇺🇸</span>Stripe Inc.</td><td>$2,500</td><td>₹2,08,550</td><td>83.42</td><td>2 hrs ago</td><td><span class="status-badge s-success">Settled</span></td></tr>
+        <tr><td><span class="flag">🇬🇧</span>Figma Ltd.</td><td>£800</td><td>₹84,504</td><td>105.63</td><td>5 hrs ago</td><td><span class="status-badge s-success">Settled</span></td></tr>
+        <tr><td><span class="flag">🇩🇪</span>SAP SE</td><td>€1,200</td><td>₹1,08,216</td><td>90.18</td><td>Yesterday</td><td><span class="status-badge s-pending">Pending</span></td></tr>
+        <tr><td><span class="flag">🇦🇺</span>Canva Pty</td><td>A$600</td><td>₹32,526</td><td>54.21</td><td>2 days ago</td><td><span class="status-badge s-processing">Processing</span></td></tr>
+        <tr><td><span class="flag">🇨🇦</span>Shopify Inc.</td><td>C$950</td><td>₹58,368</td><td>61.44</td><td>3 days ago</td><td><span class="status-badge s-success">Settled</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- USER FLOW TAB -->
+<div class="section" id="tab-userflow">
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="step-num" style="background:#eef1ff;color:var(--accent)">1</div>
+      <div class="step-body">
+        <div class="step-title">Sign Up & KYC Verification</div>
+        <div class="step-desc">User creates an account using mobile number or Google SSO. Aadhaar-based eKYC completes identity verification in under 2 minutes.</div>
+        <div class="step-detail">📋 Documents: Aadhaar, PAN, Bank proof · ⏱ Avg. time: 4 min · ✅ Auto-approved for amounts &lt; $10,000</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num" style="background:#e8f5e9;color:#2e7d32">2</div>
+      <div class="step-body">
+        <div class="step-title">Add Bank Account (FIRA Integration)</div>
+        <div class="step-desc">User links their Indian bank account. IFSC validation happens instantly. FIRA (Foreign Inward Remittance Advice) is auto-generated for compliance.</div>
+        <div class="step-detail">🏦 Supports: All major Indian banks · 🔐 Encrypted storage · 📄 FIRA auto-send via email</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num" style="background:#fff8e1;color:#f57f17">3</div>
+      <div class="step-body">
+        <div class="step-title">Generate Payment Link or Invoice</div>
+        <div class="step-desc">User creates a branded invoice or one-click payment link. Client sees amount in their local currency. Supports USD, EUR, GBP, AUD, CAD.</div>
+        <div class="step-detail">💱 Currency selector · 🔗 Shareable link or PDF invoice · 📊 GST compliance fields for Indian exports</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num" style="background:#fce4ec;color:#c62828">4</div>
+      <div class="step-body">
+        <div class="step-title">Client Pays in Foreign Currency</div>
+        <div class="step-desc">Client pays via credit card, bank transfer, or ACH/SEPA. Platform handles currency routing through local payment rails for lower cost.</div>
+        <div class="step-detail">💳 Card, ACH, SEPA, SWIFT · 🔒 3DS2 security · ⚡ Local collection = faster + cheaper</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num" style="background:#e8eaf6;color:#3949ab">5</div>
+      <div class="step-body">
+        <div class="step-title">Real-Time FX Conversion</div>
+        <div class="step-desc">Platform converts at interbank rate with zero hidden markup. Users see exact rate locked at time of payment — no surprise deductions.</div>
+        <div class="step-detail">📈 Live mid-market rate · 0% hidden markup · 🔒 Rate lock for 15 mins on invoice payments</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num" style="background:#e0f7fa;color:#006064">6</div>
+      <div class="step-body">
+        <div class="step-title">INR Credited to Bank Account</div>
+        <div class="step-desc">Converted INR is sent directly to user's bank account via NEFT/IMPS. Typical settlement: 2–6 hours. Same-day settlement for verified users.</div>
+        <div class="step-detail">⚡ IMPS for fast settlement · 🏦 Direct bank credit · 📩 Instant email + SMS confirmation</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num" style="background:#f3e5f5;color:#6a1b9a">7</div>
+      <div class="step-body">
+        <div class="step-title">Track via Dashboard + Smart Alerts</div>
+        <div class="step-desc">Full transaction history with status updates, FX breakdown, FIRA download, and smart notifications for delays or successful settlements.</div>
+        <div class="step-detail">📊 Dashboard analytics · 🔔 Push, SMS, email alerts · 📑 One-click FIRA + tax reports</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRD TAB -->
+<div class="section" id="tab-prd">
+  <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:24px">
+    <div>
+      <div class="prd-section">
+        <div class="prd-heading">Problem Statement</div>
+        <div class="prd-list">
+          <div class="prd-item"><div class="prd-dot"></div>Freelancers lose 3–8% on every international payment to hidden FX markups and intermediary fees</div>
+          <div class="prd-item"><div class="prd-dot"></div>Settlement takes 3–7 business days via traditional banking, blocking cash flow for SMEs</div>
+          <div class="prd-item"><div class="prd-dot"></div>No unified tracking — users receive payments without visibility into conversion rates applied</div>
+          <div class="prd-item"><div class="prd-dot"></div>FIRA generation is manual and delayed, creating compliance headaches for IT filing</div>
+        </div>
+      </div>
+      <div class="prd-section">
+        <div class="prd-heading">Target Users</div>
+        <div class="prd-list">
+          <div class="prd-item"><div class="prd-dot" style="background:var(--accent2)"></div>Freelancers receiving $500–$10,000/month from US, UK, EU clients</div>
+          <div class="prd-item"><div class="prd-dot" style="background:var(--accent2)"></div>Small exporters invoicing in foreign currency (software, services, crafts)</div>
+          <div class="prd-item"><div class="prd-dot" style="background:var(--accent2)"></div>Remote workers on international payroll needing monthly salary settlements</div>
+          <div class="prd-item"><div class="prd-dot" style="background:var(--accent2)"></div>Content creators with global Patreon / Gumroad / YouTube ad income</div>
+        </div>
+      </div>
+      <div class="prd-section">
+        <div class="prd-heading">Key Features Defined</div>
+        <div class="feature-grid" style="grid-template-columns:1fr 1fr">
+          <div class="feat-card">
+            <div class="feat-icon" style="background:#eef1ff">💱</div>
+            <div class="feat-title">Real-Time FX</div>
+            <div class="feat-desc">Mid-market rate, zero hidden markup, rate lock on invoices</div>
+            <div class="feat-tag" style="background:#eef1ff;color:var(--accent)">P0 · Must Have</div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon" style="background:#e8f5e9">📊</div>
+            <div class="feat-title">Tracking Dashboard</div>
+            <div class="feat-desc">Live status, FX breakdown, analytics and history</div>
+            <div class="feat-tag" style="background:#eef1ff;color:var(--accent)">P0 · Must Have</div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon" style="background:#fff8e1">⚡</div>
+            <div class="feat-title">Fast Settlement</div>
+            <div class="feat-desc">2–6 hr settlement via IMPS/NEFT rails</div>
+            <div class="feat-tag" style="background:#eef1ff;color:var(--accent)">P0 · Must Have</div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon" style="background:#fce4ec">📑</div>
+            <div class="feat-title">Invoice Integration</div>
+            <div class="feat-desc">Branded invoices, GST fields, PDF + payment link</div>
+            <div class="feat-tag" style="background:#e8f5e9;color:#2e7d32">P1 · Should Have</div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon" style="background:#e8eaf6">🔔</div>
+            <div class="feat-title">Smart Notifications</div>
+            <div class="feat-desc">Real-time push, SMS, email for payment events</div>
+            <div class="feat-tag" style="background:#e8f5e9;color:#2e7d32">P1 · Should Have</div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon" style="background:#e0f7fa">📄</div>
+            <div class="feat-title">Auto FIRA</div>
+            <div class="feat-desc">Compliance doc auto-generated, emailed on receipt</div>
+            <div class="feat-tag" style="background:#fff8e1;color:#f57f17">P2 · Nice to Have</div>
+          </div>
+        </div>
+      </div>
+      <div class="prd-section">
+        <div class="prd-heading">Tools Used</div>
+        <div class="tools-grid">
+          <div class="tool-card"><div class="tool-icon" style="background:#f3f0ff">🤖</div><div><div class="tool-name">ChatGPT</div><div class="tool-use">PRD drafting, feedback analysis</div></div></div>
+          <div class="tool-card"><div class="tool-icon" style="background:#e8f5e9">📊</div><div><div class="tool-name">Google Sheets</div><div class="tool-use">Feature prioritization matrix</div></div></div>
+          <div class="tool-card"><div class="tool-icon" style="background:#e3f2fd">🎨</div><div><div class="tool-name">Figma / Draw.io</div><div class="tool-use">User flow & wireframes</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="prd-section">
+        <div class="prd-heading">Feature Prioritization (Impact vs Effort)</div>
+        <div class="priority-matrix">
+          <div class="pm-cell pm-q2"><strong>🚀 Quick Wins · High Impact, Low Effort</strong>Real-time FX rate display · Smart notifications · Status tracking · Payment link generation</div>
+          <div class="pm-cell pm-q1"><strong>💎 Strategic Bets · High Impact, High Effort</strong>IMPS/NEFT settlement integration · eKYC flow · Multi-currency support · Rate lock mechanism</div>
+          <div class="pm-cell pm-q3"><strong>🗑️ Low Priority · Low Impact, Low Effort</strong>Dark mode UI · Currency calculator widget · Referral codes</div>
+          <div class="pm-cell pm-q4"><strong>⚠️ Reconsider · Low Impact, High Effort</strong>Crypto payout option · Automated GST filing · Multi-user team accounts</div>
+        </div>
+      </div>
+      <div class="prd-section" style="margin-top:24px">
+        <div class="prd-heading">Key Insights</div>
+        <div class="insight-grid" style="grid-template-columns:1fr">
+          <div class="insight"><div class="insight-num">01</div><div class="insight-text"><strong>Transparency is the biggest trust factor.</strong> Users tolerate slightly higher fees if they can see exactly what rate was applied — hidden markups are the #1 churn reason.</div></div>
+          <div class="insight"><div class="insight-num">02</div><div class="insight-text"><strong>Speed matters more than cost for many segments.</strong> Freelancers with monthly rent and EMI obligations prioritize same-day settlement over saving 0.5% on FX.</div></div>
+          <div class="insight"><div class="insight-num">03</div><div class="insight-text"><strong>Simple UI wins over complex financial tools.</strong> Users disengage when shown too many rate options or bank routing choices — 1 recommended option converts better.</div></div>
+        </div>
+      </div>
+      <div class="prd-section" style="margin-top:24px">
+        <div class="prd-heading">Your Role (Interview Talking Points)</div>
+        <div class="prd-list">
+          <div class="prd-item"><div class="prd-dot" style="background:var(--accent3)"></div>Created Product Requirement Document defining features, scope, and acceptance criteria</div>
+          <div class="prd-item"><div class="prd-dot" style="background:var(--accent3)"></div>Designed end-to-end user flow for the complete payment journey (7 steps)</div>
+          <div class="prd-item"><div class="prd-dot" style="background:var(--accent3)"></div>Conducted competitor analysis across Wise, PayPal, and Payoneer</div>
+          <div class="prd-item"><div class="prd-dot" style="background:var(--accent3)"></div>Identified pain points (hidden fees, delays) through user research and forum analysis</div>
+          <div class="prd-item"><div class="prd-dot" style="background:var(--accent3)"></div>Used ChatGPT for structuring PRD and extracting patterns from user feedback</div>
+          <div class="prd-item"><div class="prd-dot" style="background:var(--accent3)"></div>Proposed feature prioritization using impact vs effort 2×2 matrix</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPETITORS TAB -->
+<div class="section" id="tab-competitors">
+  <div class="comp-grid">
+    <div class="comp-card ours">
+      <div class="comp-name" style="color:var(--accent)">FlowPay</div>
+      <div class="comp-badge">Our Product</div>
+      <div class="comp-row"><span class="comp-key">FX Markup</span><span class="comp-val">0%</span></div>
+      <div class="comp-row"><span class="comp-key">Platform Fee</span><span class="comp-val">0.5% flat</span></div>
+      <div class="comp-row"><span class="comp-key">Settlement</span><span class="comp-val">2–6 hrs</span></div>
+      <div class="comp-row"><span class="comp-key">Invoice Tool</span><span class="comp-val check">✓ Built-in</span></div>
+      <div class="comp-row"><span class="comp-key">FIRA Auto</span><span class="comp-val check">✓ Yes</span></div>
+      <div class="comp-row"><span class="comp-key">Rate Transparency</span><span class="comp-val check">✓ Full</span></div>
+      <div class="comp-row"><span class="comp-key">India-first UX</span><span class="comp-val check">✓ Yes</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-name">Wise</div>
+      <div class="comp-row"><span class="comp-key">FX Markup</span><span class="comp-val">0.4–0.6%</span></div>
+      <div class="comp-row"><span class="comp-key">Platform Fee</span><span class="comp-val">0.6–1.1%</span></div>
+      <div class="comp-row"><span class="comp-key">Settlement</span><span class="comp-val">1–2 days</span></div>
+      <div class="comp-row"><span class="comp-key">Invoice Tool</span><span class="comp-val check">✓ Basic</span></div>
+      <div class="comp-row"><span class="comp-key">FIRA Auto</span><span class="comp-val cross">✗ Manual</span></div>
+      <div class="comp-row"><span class="comp-key">Rate Transparency</span><span class="comp-val check">✓ Good</span></div>
+      <div class="comp-row"><span class="comp-key">India-first UX</span><span class="comp-val cross">✗ Generic</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-name">PayPal</div>
+      <div class="comp-row"><span class="comp-key">FX Markup</span><span class="comp-val" style="color:#e53935">3–4%</span></div>
+      <div class="comp-row"><span class="comp-key">Platform Fee</span><span class="comp-val" style="color:#e53935">4.4%+</span></div>
+      <div class="comp-row"><span class="comp-key">Settlement</span><span class="comp-val">3–5 days</span></div>
+      <div class="comp-row"><span class="comp-key">Invoice Tool</span><span class="comp-val check">✓ Yes</span></div>
+      <div class="comp-row"><span class="comp-key">FIRA Auto</span><span class="comp-val cross">✗ No</span></div>
+      <div class="comp-row"><span class="comp-key">Rate Transparency</span><span class="comp-val cross">✗ Hidden</span></div>
+      <div class="comp-row"><span class="comp-key">India-first UX</span><span class="comp-val cross">✗ No</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-name">Payoneer</div>
+      <div class="comp-row"><span class="comp-key">FX Markup</span><span class="comp-val">2–3%</span></div>
+      <div class="comp-row"><span class="comp-key">Platform Fee</span><span class="comp-val">1–3%</span></div>
+      <div class="comp-row"><span class="comp-key">Settlement</span><span class="comp-val">2–5 days</span></div>
+      <div class="comp-row"><span class="comp-key">Invoice Tool</span><span class="comp-val check">✓ Basic</span></div>
+      <div class="comp-row"><span class="comp-key">FIRA Auto</span><span class="comp-val cross">✗ No</span></div>
+      <div class="comp-row"><span class="comp-key">Rate Transparency</span><span class="comp-val">⚠ Partial</span></div>
+      <div class="comp-row"><span class="comp-key">India-first UX</span><span class="comp-val cross">✗ No</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Differentiation Strategy <span>Why FlowPay wins in India</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px">
+      <div style="padding:16px;background:var(--surface2);border-radius:12px">
+        <div style="font-size:22px;margin-bottom:10px">🎯</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:6px">India-First Compliance</div>
+        <div style="font-size:12px;color:var(--ink3);line-height:1.55">Auto FIRA generation, Aadhaar eKYC, FEMA compliance built-in. No competitor does this out of the box for Indian freelancers.</div>
+      </div>
+      <div style="padding:16px;background:var(--surface2);border-radius:12px">
+        <div style="font-size:22px;margin-bottom:10px">⚡</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:6px">Fastest Settlement</div>
+        <div style="font-size:12px;color:var(--ink3);line-height:1.55">2–6 hour IMPS credit vs 2–5 days for all competitors. Using local payment rails vs costly SWIFT wires eliminates intermediary delays.</div>
+      </div>
+      <div style="padding:16px;background:var(--surface2);border-radius:12px">
+        <div style="font-size:22px;margin-bottom:10px">💸</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:6px">Zero Hidden Markup</div>
+        <div style="font-size:12px;color:var(--ink3);line-height:1.55">Only 0.5% flat fee at mid-market rate. PayPal charges 7–8% total (fees + FX). On ₹5L/yr that's ₹35,000+ savings for freelancers.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INVOICE TAB -->
+<div class="section" id="tab-invoice">
+  <div style="display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:start">
+    <div class="invoice">
+      <div class="inv-header">
+        <div><div class="inv-title">Invoice</div><div class="inv-num">#INV-2024-0047</div></div>
+        <div style="text-align:right;font-size:12px;color:var(--ink3)"><div style="font-weight:600;color:var(--ink);font-size:14px">Due: Apr 15, 2024</div><div style="margin-top:4px">Status: <span style="color:#f57f17;font-weight:600">Unpaid</span></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:13px;margin-bottom:20px">
+        <div>
+          <div style="font-size:11px;color:var(--ink3);font-weight:500;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.4px">From</div>
+          <div style="font-weight:600">Ashish Rai</div>
+          <div style="color:var(--ink3)">ashish@studio.in<br>Mumbai, India<br>GSTIN: 27AAKCS8287N1ZB</div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--ink3);font-weight:500;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.4px">To</div>
+          <div style="font-weight:600">Acme Corp Inc.</div>
+          <div style="color:var(--ink3)">billing@acme.com<br>San Francisco, CA<br>United States</div>
+        </div>
+      </div>
+      <table class="inv-table">
+        <thead><tr><th>Description</th><th>Hrs</th><th>Rate</th><th>Amount</th></tr></thead>
+        <tbody>
+          <tr><td>UI/UX Design — Dashboard</td><td>20</td><td>$60</td><td>$1,200</td></tr>
+          <tr><td>Prototype & Handoff</td><td>8</td><td>$60</td><td>$480</td></tr>
+          <tr><td>Revisions (2 rounds)</td><td>5</td><td>$60</td><td>$300</td></tr>
+        </tbody>
+      </table>
+      <div style="text-align:right;font-size:13px;margin-bottom:12px">
+        <div style="color:var(--ink3);margin-bottom:4px">Subtotal: $1,980.00</div>
+        <div style="color:var(--ink3);margin-bottom:4px">Tax (0% — Export of Service): $0.00</div>
+      </div>
+      <div class="inv-total">
+        <div><div class="inv-total-label">Total Due</div><div class="inv-total-val">$1,980.00</div></div>
+        <div style="text-align:right">
+          <div style="font-size:12px;color:var(--ink3)">You'll receive approx.</div>
+          <div style="font-size:20px;font-weight:700;color:var(--accent2)">₹1,65,171</div>
+          <div class="inv-fx">@ 83.42 mid-market · 0% hidden markup</div>
+        </div>
+      </div>
+      <button class="inv-btn" onclick="showPaid()">Pay Now via FlowPay →</button>
+    </div>
+
+    <div>
+      <div style="margin-bottom:20px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:0.5px">Smart Notifications</div>
+        <div class="notifs">
+          <div class="notif">
+            <div class="notif-icon" style="background:#e8f5e9">✅</div>
+            <div><div class="notif-title">Payment Received</div><div class="notif-body">Acme Corp paid $1,980. Converting at ₹83.42. Credit in 2–4 hrs.</div><div class="notif-time">Just now</div></div>
+          </div>
+          <div class="notif">
+            <div class="notif-icon" style="background:#e8eaf6">💱</div>
+            <div><div class="notif-title">FX Rate Locked</div><div class="notif-body">Rate locked at ₹83.42/USD for your invoice #INV-2024-0047.</div><div class="notif-time">2 mins ago</div></div>
+          </div>
+          <div class="notif">
+            <div class="notif-icon" style="background:#fff8e1">📄</div>
+            <div><div class="notif-title">FIRA Generated</div><div class="notif-body">Your FIRA for $1,980 has been emailed to ashish@studio.in for IT compliance.</div><div class="notif-time">15 mins ago</div></div>
+          </div>
+          <div class="notif">
+            <div class="notif-icon" style="background:#fce4ec">🏦</div>
+            <div><div class="notif-title">Settlement Initiated</div><div class="notif-body">₹1,65,171 sent to HDFC ****4821. Expected by 6:30 PM today.</div><div class="notif-time">20 mins ago</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>FlowPay — Cross-Border Payment Platform · Product Case Study by <strong>Ashish Rai</strong></div>
+  <div>Target: TradePe Product Manager Role · Built with product thinking + AI tooling</div>
+</footer>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+function showPaid() {
+  const btn = event.target;
+  btn.textContent = '⏳ Processing Payment...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '✅ Payment Complete — ₹1,65,171 incoming!';
+    btn.style.background = '#2e7d32';
+  }, 1800);
+}
+</script>
